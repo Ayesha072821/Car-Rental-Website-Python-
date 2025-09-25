@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Admin Dashboard</h2>
+
+<div class="row mb-4 d-flex justify-content-center">
+
+
+    <!-- employee Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="new_employee" src="{{ url_for('static', filename='images/add_employee.jpg') }}"  style=" height:200px; "
+                 class="card-img-top" 
+                 alt="Add Employee"
+                 style="cursor: pointer;" 
+                 >
+            <div class="card-body text-center">
+                <h5 class="card-title"> Add new Employee</h5>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Customers Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="edit_employee" src="{{ url_for('static', filename='images/edit_employee.jpg') }}"  style=" height:200px; "
+                 class="card-img-top" 
+                 alt="Edit Employee"
+                 style="cursor: pointer;" 
+                 onclick="location.href='#'">
+            <div class="card-body text-center">
+                <h5 class="card-title">Edit Employee Details</h5>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Delete customer Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="deleteemployee" src="{{ url_for('static', filename='images/delete_employee.png') }}" style=" height:200px;  "
+                 class="card-img-top" 
+                 alt="Delete Employee"
+                 style="cursor: pointer;" 
+                 >
+            <div class="card-body text-center">
+                <h5 class="card-title">Delete Employee</h5>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+    <script>
+    
+        document.getElementById("new_employee").addEventListener("click", function() {
+            window.location.href = "{{ url_for('new_employee') }}";
+        });
+
+    document.getElementById("deleteemployee").addEventListener("click", function() {
+        window.location.href = "{{ url_for('delete_employee_page') }}";
+    });
+
+    document.getElementById("edit_employee").addEventListener("click", function() {
+        window.location.href = "{{ url_for('edit_employee_page') }}";
+    });
+</script>
+
+{% endblock %}

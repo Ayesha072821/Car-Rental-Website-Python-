@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <img src="{{ url_for('static', filename='images/vehicles/' ~ vehicle.vehicle_image) }}"
+             class="card-img-top"
+             alt="{{ vehicle.vehicle_id }}"
+             style="height:300px; object-fit:cover;">
+        <div class="card-body">
+            <h3 class="card-title">{{ vehicle.make }} {{ vehicle.model }}</h3>
+            <p><strong>Vehicle ID:</strong> {{ vehicle.vehicle_id }}</p>
+            <p><strong>Category:</strong> {{ vehicle.category }}</p>
+            <p><strong>Passengers:</strong> {{ vehicle.passengers }}</p>
+            <p><strong>Capacity:</strong> {{ vehicle.capacity }}</p>
+            <p><strong>Fuel:</strong> {{ vehicle.fuel }}</p>
+            <p><strong>Date of Purchase:</strong> {{ vehicle.date_of_purchase }}</p>
+            <p><strong>Cost per Day:</strong> ${{ vehicle.cost_per_day }}</p>
+            <p><strong>Availability:</strong> {{ vehicle.availability }}</p>
+
+            
+                <form method="POST" action="{{ url_for('booking_details', veh_id=vehicle.vehicle_id) }}">
+                    <button type="submit" class="btn btn-success">Book Now</button>
+                </form>
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<img src="{{ url_for('static', filename='images/front_cover.jpeg') }}" alt="Car Hire Front Cover" style="width:100%; height:300px;">
+<h1 style="text-align: center;">Welcome to KITTOCH CAR HIRE</h1>
+<br><br>
+
+<div class="text-center mt-3">
+    {% if session["mode"] == "admin" %}
+        <h2>Admin Login</h2>
+    {% elif session["mode"] == "customer" %}
+        <h2>Customer Login</h2>
+    {% endif %}
+</div>
+
+<div class="text-center mt-3">
+    <form method="POST" action="{{ url_for('login') }}">
+        <label>Username:</label>
+        <input type="text" name="username" required><br><br>
+        
+        <label>Password:</label>
+        <input type="password" name="password" required><br><br>
+        
+        <input type="submit" value="Login" class="btn btn-primary">
+    </form>
+
+    {% if session["mode"] == "customer" and not session.get("logged_in") %}
+        <br>
+        <a class="btn btn-success" href="{{ url_for('new_customer') }}">Register Yourself</a>
+    {% endif %}
+</div>
+{% endblock %}

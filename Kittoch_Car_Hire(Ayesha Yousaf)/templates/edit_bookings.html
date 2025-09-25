@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Manage Bookings</h2>
+
+    {% if bookings %}
+    <table class="table table-bordered mt-3">
+        <thead class="thead-dark">
+            <tr>
+                <th>Booking ID</th>
+                <th>Vehicle ID</th>
+                {% if session["mode"] == "admin" %}
+                <th>Customer ID</th>
+                {% endif %}
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.vehicle_id }}</td>
+                {% if session["mode"] == "admin" %}
+                <td>{{ booking.customer_id }}</td>
+                {% endif %}
+                <td>
+                    <form method="POST" action="{{url_for('get_booking_details',booking_id=booking.booking_id,vehicle_id=booking.vehicle_id)}}">
+                          
+                          
+                        <button type="submit" class="btn btn-danger btn-sm" >Edit Booking</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info mt-3">No bookings found.</div>
+    {% endif %}
+</div>
+
+{% endblock %}

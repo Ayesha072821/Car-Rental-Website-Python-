@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Customer Dashboard</h2>
+
+<div class="row mb-4 d-flex justify-content-center">
+
+
+    <!-- Customers Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="customer_card" src="{{ url_for('static', filename='images/customer.jpeg') }}"  style=" height:200px; cursor: pointer;"
+                 class="card-img-top" 
+                 alt="Customers" >
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Your Account</h5>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Bookings Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="booking_card" src="{{ url_for('static', filename='images/booking.jpg') }}" style=" height:200px; "
+                 class="card-img-top" 
+                 alt="Bookings"
+                 style="cursor: pointer;" 
+                 onclick="location.href='#'">
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Your Bookings</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById("customer_card").addEventListener("click", function() {
+        window.location.href = "{{ url_for('customer_functionality') }}";
+    });
+
+    document.getElementById("booking_card").addEventListener("click", function() {
+        window.location.href = "{{ url_for('booking_functionality') }}";
+    });
+</script>
+{% endblock %}
+

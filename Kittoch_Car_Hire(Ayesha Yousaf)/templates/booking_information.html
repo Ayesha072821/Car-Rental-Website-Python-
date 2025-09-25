@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <img src="{{ url_for('static', filename='images/vehicles/' ~ vehicle.vehicle_image) }}"
+             class="card-img-top"
+             alt="{{ vehicle.vehicle_id }}"
+             style="height:300px; object-fit:cover;">
+        <div class="card-body">
+            <h3 class="card-title">{{ vehicle.make }} {{ vehicle.model }}</h3>
+            <p><strong>Vehicle ID:</strong> {{ vehicle.vehicle_id }}</p>
+            <p><strong>Cost per Day:</strong> $<span id="cost_per_day">{{ vehicle.cost_per_day }}</span></p>
+
+            <form method="POST" class="mt-3" action="{{ url_for('add_booking', veh_id=vehicle.vehicle_id) }}">
+                {% if session["mode"]=="admin" %}
+                <div class="form-group">
+                    <label for="customer_id"><strong>Customer ID</strong></label>
+                    <input type="text" class="form-control" id="customer_id" name="customer_id" required>
+                </div>
+                {% endif %}
+
+                <div class="form-row mt-3">
+                    <div class="col">
+                        <label for="start_date"><strong>Start Date</strong></label>
+                        <input type="date" class="form-control" id="start_date" name="start_date" required>
+                    </div>
+                    <div class="col">
+                        <label for="start_time"><strong>Start Time</strong></label>
+                        <input type="time" class="form-control" id="start_time" name="start_time" required>
+                    </div>
+                </div>
+
+                <div class="form-row mt-3">
+                    <div class="col">
+                        <label for="end_date"><strong>End Date</strong></label>
+                        <input type="date" class="form-control" id="end_date" name="end_date" required>
+                    </div>
+                    <div class="col">
+                        <label for="end_time"><strong>End Time</strong></label>
+                        <input type="time" class="form-control" id="end_time" name="end_time" required>
+                    </div>
+                </div>
+
+                <div class="form-group mt-3">
+                    
+                    <label for="pickup"><strong> Car Pickup Location</strong></label>
+                    <select id="pick_uptown" class="form-control" name="pickup_town" required>
+                                <option value="">--Select Town--</option>
+                                <option value="Glasgow">Glasgow</option>
+                                <option value="Prestwick Airport">Prestwick Airport</option>
+                            </select></br>
+                    
+                            </select></br> 
+                       
+                </div>
+
+                <div class="form-group mt-3">
+                    <label for="dropoff"><strong>Dropoff Location</strong></label>
+                    <select id="dropoff_town" class="form-control" name="dropoff_town" required>
+                                <option value="">--Select Town--</option>
+                                <option value="Glasgow">Glasgow</option>
+                                <option value="Prestwick Airport">Prestwick Airport</option>
+                            </select></br>
+                    
+                            </select></br> 
+                </div>
+
+                <!-- Total cost display -->
+                <div class="alert alert-info mt-3">
+                    <strong>Total Cost:</strong> $<span id="total_cost_display" name="total_cost">0</span>
+                </div>
+                <input type="hidden" id="total_cost" name="total_cost" value="0">
+
+                <button type="submit" class="btn btn-success mt-3">Confirm Booking</button>
+                
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const startDateInput = document.getElementById("start_date");
+    const endDateInput = document.getElementById("end_date");
+    const costPerDay = parseFloat(document.getElementById("cost_per_day").innerText);
+    const totalCostDisplay = document.getElementById("total_cost_display");
+    const totalCostInput = document.getElementById("total_cost");
+
+    function formatDate(date) {
+        return date.toISOString().split("T")[0]; // YYYY-MM-DD
+    }
+
+    // Restrict start date (today → today+1month)
+    const today = new Date();
+    const nextMonth = new Date();
+    nextMonth.setMonth(nextMonth.getMonth() + 1);
+
+    startDateInput.min = formatDate(today);
+    startDateInput.max = formatDate(nextMonth);
+
+    // When start date changes, adjust end date constraints
+    startDateInput.addEventListener("change", function () {
+        if (!startDateInput.value) return;
+
+        const startDate = new Date(startDateInput.value);
+        const oneMonthLater = new Date(startDate);
+        oneMonthLater.setMonth(startDate.getMonth() + 1);
+
+        endDateInput.min = formatDate(startDate);
+        endDateInput.max = formatDate(oneMonthLater);
+
+        // Reset end date if invalid
+        if (endDateInput.value) {
+            const endDate = new Date(endDateInput.value);
+            if (endDate < startDate || endDate > oneMonthLater) {
+                endDateInput.value = "";
+                totalCostDisplay.innerText = "0";
+                totalCostInput.value = "0";
+            }
+        }
+    });
+
+    // Calculate total cost
+    function calculateTotal() {
+        if (!startDateInput.value || !endDateInput.value) return;
+
+        const startDate = new Date(startDateInput.value);
+        const endDate = new Date(endDateInput.value);
+
+        if (endDate >= startDate) {
+            const diffTime = endDate - startDate;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // inclusive
+            const total = (diffDays * costPerDay).toFixed(2);
+
+            totalCostDisplay.innerText = total;
+            totalCostInput.value = total;
+        } else {
+            totalCostDisplay.innerText = "0";
+            totalCostInput.value = "0";
+        }
+    }
+
+    startDateInput.addEventListener("change", calculateTotal);
+    endDateInput.addEventListener("change", calculateTotal);
+</script>
+
+
+{% endblock %}

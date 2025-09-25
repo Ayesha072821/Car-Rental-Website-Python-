@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center mb-4">Available Cars for Booking</h2>
+
+<div class="row">
+    {% for v in vehicles %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-lg">
+            <img src="{{ url_for('static', filename='images/vehicles/' ~ v.vehicle_image) }}"
+                 class="card-img-top"
+                 alt="{{ v.vehicle_id }}"
+                 id="{{ v.vehicle_id }}"
+                 style="height:200px; object-fit:cover; cursor:pointer;"
+                 <div class="card-body text-center">
+                <h5 class="card-title text-center" >{{ v.model }}</h5>
+                <p class="card-text text-center"> {{ v.vehicle_id }}</p>
+                
+                <a class="btn btn-primary text-center" href="{{ url_for('vehicle_details', veh_id=v.vehicle_id) }}" >View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Update Customer Details</h2>
+<form id="update_information_form"  method="POST" action="{{ url_for('update_customer') }}">
+            
+                        
+                        <!-- input box for user first name --> 
+                        <label for="firstname"> First Name:</label>
+                        <input type="text" id="firstname"  class="form-control" name="firstname" required="" value="{{cust_list.fname}}"></br>
+
+                        <!-- input box for user last name--> 
+                        <label for="lastname"> Last Name:</label>
+                        <input type="text" id="lastname"  class="form-control" name="lastname" required="" value="{{cust_list.lname}}"></br>
+
+                        <label for="gender">Gender:</label>
+                        <select id="gender" class="form-control" name="gender" required>
+                            <option value="">--Select Gender--</option>
+                            <option value="Female" {% if cust_list.gender == "Female" %}selected{% endif %}>Female</option>
+                            <option value="Male" {% if cust_list.gender == "Male" %}selected{% endif %}>Male</option>
+                            <option value="Prefer Not To Say" {% if cust_list.gender == "Prefer Not To Say" %}selected{% endif %}>Prefer Not To Say</option>
+                        </select>
+<br>
+                    
+                        
+                        <!-- input box for user date of birth -->  
+	  			        <label for="dateofbirth">Date of Birth:</label>
+	  			        <input id="dateofbirth" 	class="form-control" type="date" name="dateofbirth" required="" value="{{cust_list.dob}}"> </input></br>
+
+                        <!-- input box for user email address -->
+	 			        <label for="streetno">Street no:</label>
+	 			        <input type="number" id="street" class="form-control" name="streetno" required="" value="{{cust_list.street}}"></br>
+
+                        <label for="town">Town:</label>
+                            <select id="town" class="form-control" name="town" required="" >
+                                <option value="">--Select Town--</option>
+                                <option value="Glasgow" {% if cust_list.town == "Glasgow" %}selected{% endif %}>Glasgow</option>
+                                <option value="Prestwick Airport" {% if cust_list.town == "Prestwick Airport" %}selected{% endif %}>Prestwick Airport</option>
+                            </select></br>
+
+                        <label for="postcode">Postcode:</label>
+                            <select id="postcode" class="form-control" name="postcode" required="" value="{{cust_list.post_code}}">
+                            <option value="">--Select Postcode--</option>
+                            </select></br>
+
+
+                    
+                        <label for="contact">Contact:</label>
+                        <input type="number" id="contact" class="form-control" name="contact" required="" value="{{cust_list.contact}}"></br>
+
+
+                        <!-- input box for password --> 
+
+                        <label for="password">Password:</label>
+                        <input type="text" id="password" class="form-control" name="password" required="" value="{{cust_list.password}}"></br>
+
+                        <!-- input box for confirm password--> 
+
+                        <label for="confirmpassword">Confirm Password:</label>
+	 			        <input type="text" id="confirmpassword" class="form-control" name="confirmpassword" required="" value="{{cust_list.password}}"></br>
+
+                        <!-- submit button -->
+     			        <input type="submit"  id="UpdateUser" class="btn btn-primary"></br></br>
+                         <p id="error" class="error"></p>
+                    
+        </form>
+        
+
+        <script>
+
+            const postcodes = {"Glasgow": ["G1 1AA", "G2 2BB", "G3 3CC"],"Prestwick Airport": ["KA9 2AA", "KA9 3BB", "KA9 4CC"]};
+
+            const townSelect = document.getElementById("town");
+            const postcodeSelect = document.getElementById("postcode");
+            const savedPostcode = "{{ cust_list.post_code }}";
+
+        // populate postcode when town changes
+            townSelect.addEventListener("change", function() {
+            const selectedTown = this.value;
+
+        // Clear previous options
+        postcodeSelect.innerHTML = '<option value="">--Select Postcode--</option>';
+
+        if (selectedTown && postcodes[selectedTown]) {
+            postcodes[selectedTown].forEach(code => {
+            const option = document.createElement("option");
+            option.value = code;
+            option.text = code;
+            postcodeSelect.appendChild(option);
+        });
+    }
+
+    // Pre-select the saved postcode after population
+    if (savedPostcode) {
+        postcodeSelect.value = savedPostcode;
+    }
+});
+
+// pre-select saved town and trigger change to populate postcode
+const savedTown = "{{ cust_list.town }}";
+if (savedTown) {
+    townSelect.value = savedTown;
+    townSelect.dispatchEvent(new Event("change"));
+}
+
+
+            //this script do some basic checks
+            //const check=document.getElementById("item-count");
+            //check.innerHTML=1;
+            document.getElementById('update_information_form').addEventListener('submit',function(event)
+            {
+                const pass=document.getElementById('password').value;
+                const confirmpass=document.getElementById('confirmpassword').value;
+                const errormessage=document.getElementById('error');
+                var birthdate = new Date(document.getElementById("dateofbirth").value);
+                var today = new Date();
+
+    // Calculate the age
+                var age = today.getFullYear() - birthdate.getFullYear();
+                var monthDifference = today.getMonth() - birthdate.getMonth();
+
+    // Adjust age if the birthdate hasn't occurred yet this year
+                if ((monthDifference < 0 || ( monthDifference === 0)  && (today.getDate() < birthdate.getDate())))
+                {
+                    age--;
+                }
+
+    // Check if the age is less than 16
+                if (age < 16) 
+                {
+                    event.preventDefault()
+
+                    errormessage.textContent="You should be 16 and older to register yourself";
+                    return;
+                } 
+                
+
+
+                if(pass !== confirmpass)
+                {
+                    event.preventDefault()
+                    errormessage.textContent='Passwords do not match';
+                    return;
+
+                }
+//password must be more than 8 varchars
+				if(pass.length<8)
+                {
+                    event.preventDefault()
+                    errormessage.textContent='Password should be more then 8 characters long';
+                    return;
+
+                }
+                errormessage.textContent = '';
+
+            });
+        </script>
+        
+
+
+
+{% endblock %}

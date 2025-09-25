@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Vehicle Regitration</h2>
+<form id="registrationform"  action="/add_vehicle" method="POST" >
+            
+                        <label for="Vehicle_id"> Vehicle ID(Plate no.):</label>
+                        <input type="text" id="id"  class="form-control" name="id" required=""></br>
+
+                        <label for="image"> Vehicle Image:</label>
+                        <input type="text" id="vehicle_image"  class="form-control" name="vehicle_image" required=""></br>
+                        
+                        <label for="make"> Vehicle make:</label>
+                        <input type="text" id="make"  class="form-control" name="make" required=""></br>
+
+                        
+                        <label for="model">Vehicle Model:</label>
+                            <select id="model" class="form-control" name="model" required>
+                                <option value="">--Select Model--</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Skoda">Skoda</option>
+                                <option value="BMW">BMW</option>
+                                <option value="KIA">KIA</option>
+                                <option value="Golf">Golf</option>
+                                </select></br
+
+                        <label for="category">Vehicle category:</label>
+                            <select id="category" class="form-control" name="category" required>
+                                <option value="">--Select category--</option>
+                                <option value="CAT_A">CAT_A</option>
+                                <option value="CAT_B">CAT_B</option>
+                                <option value="CAT_S">CAT_S</option>
+                                <option value="CAT_N">CAT_N</option>
+                                
+                                </select></br
+
+                        <label for="passenger"> Passengers:</label>
+                        <input type="number" id="passenger"  class="form-control" name="passenger" required=""></br>
+                        
+
+                        <label for="capacity">Vehicle capacity:</label>
+                            <select id="capacity" class="form-control" name="capacity" required>
+                                <option value="">--Select capacity--</option>
+                                <option value="1000-2000(L)">1000-2000(L)</option>
+                                <option value="3000-4000(L)">3000-4000(L)</option>
+                                
+                                </select></br
+
+                        
+                        <label for="fuel">Fuel type:</label>
+                            <select id="fuel" class="form-control" name="fuel" required>
+                                <option value="">--Select fuel type--</option>
+                                <option value="Petrol">Petrol</option>
+                                <option value="Diesel">Diesel</option>
+                                <option value="Hybrid">Hybrid</option>
+                                
+                                
+                                </select></br
+                    
+                        
+                        
+	  			        <label for="dateofpurchase">Date of Purchase:</label>
+	  			        <input id="dateofpurchase" 	class="form-control" type="date" name="dateofpurchase" required=""> </input></br>
+
+                        
+                        <label for="availability">Availability:</label>
+                            <select id="availability" class="form-control" name="availability" required>
+                                <option value="">--Select Availability--</option>
+                                <option value="Available">Available</option>
+                                <option value="Not_Available">Not Available</option>
+                            </select></br>
+
+                        
+
+                    
+                        <label for="costperday">Cost Per Day:</label>
+                        <input type="number" id="costperday" class="form-control" name="costperday" required=""></br>
+
+
+                        
+                        
+     			        <input type="submit"  id="registeruser" class="btn btn-dark"></br></br>
+                         <p id="error" class="error"></p>
+                    
+        </form>
+        
+
+        <script>
+            
+            
+            document.getElementById('registrationform').addEventListener('submit',function(event)
+            {
+                const cost=document.getElementById('costperday').value;
+                const passenger=document.getElementById('passenger').value;
+                const make=document.getElementById('make').value;
+                const errormessage=document.getElementById('error');
+                const dateofpurchase = new Date(document.getElementById("dateofpurchase").value);
+                
+
+                const today = new Date();
+                const currentYear = today.getFullYear();
+                const allowedYear = currentYear - 15;
+
+                // --- Make year check (assuming it's a number input) ---
+                const makeYear = parseInt(document.getElementById('make').value);
+                if (makeYear < allowedYear || makeYear > currentYear) {
+                event.preventDefault();
+                error.textContent = ` Make year must be between ${allowedYear} and ${currentYear}`;
+                return;
+                }
+
+                // --- Purchase year check ---
+                const purchaseDate = new Date(document.getElementById('dateofpurchase').value);
+                const purchaseYear = purchaseDate.getFullYear();
+
+                if (purchaseYear < allowedYear || purchaseYear > currentYear) {
+                event.preventDefault();
+                error.textContent = `Purchase year must be between ${allowedYear} and ${currentYear}`;
+                return;
+
+                
+            }
+
+            if (cost<=0)
+                {
+                    event.preventDefault();
+                    error.textContent = "Cost should be more than 0!";
+                    return;
+
+                }
+
+            if (passenger<=0)
+                {
+                    event.preventDefault();
+                    error.textContent = "Passengers should be more than 0!";
+                    return;
+
+                }
+});
+
+                
+
+                
+
+
+
+        </script>
+        
+
+
+
+{% endblock %}

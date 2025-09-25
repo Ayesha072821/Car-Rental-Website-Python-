@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if session["mode"]=="admin" %}
+<h2 class="text-center mb-4">Admin Dashboard</h2>
+{% endif %}
+
+{% if session["mode"]=="customer" %}
+<h2 class="text-center mb-4">Customer Dashboard</h2>
+{% endif %}
+
+<div class="row mb-4 d-flex justify-content-center">
+
+{% if session["mode"]=="admin" %}
+    <!-- employee Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="new_customer" src="{{ url_for('static', filename='images/add_customer.png') }}"  style=" height:200px; "
+                 class="card-img-top" 
+                 alt="Customers"
+                 style="cursor: pointer;" 
+                 >
+            <div class="card-body text-center">
+                <h5 class="card-title"> Add new Customer</h5>
+            </div>
+        </div>
+    </div>
+
+{% endif %}
+
+    <!-- Customers Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="edit_customer" src="{{ url_for('static', filename='images/edit_customer.jpg') }}"  style=" height:200px; "
+                 class="card-img-top" 
+                 alt="Edit Customer"
+                 style="cursor: pointer;" 
+                 onclick="location.href='#'">
+            <div class="card-body text-center">
+                <h5 class="card-title">Edit Customer Details</h5>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Delete customer Card -->
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <img id="deletecustomer" src="{{ url_for('static', filename='images/delete_customer.jpg') }}" style=" height:200px;  "
+                 class="card-img-top" 
+                 alt="Delete Customer"
+                 style="cursor: pointer;" 
+                 >
+            <div class="card-body text-center">
+                <h5 class="card-title">Delete Customer</h5>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+{% if session["mode"] == "admin" %}
+    <script>
+    
+        document.getElementById("new_customer").addEventListener("click", function() {
+            window.location.href = "{{ url_for('new_customer') }}";
+        });
+    </script>
+{% endif %}
+
+
+<script>
+    document.getElementById("deletecustomer").addEventListener("click", function() {
+        window.location.href = "{{ url_for('delete_customer_page') }}";
+    });
+
+    document.getElementById("edit_customer").addEventListener("click", function() {
+        window.location.href = "{{ url_for('edit_customer_page') }}";
+    });
+</script>
+
+{% endblock %}
